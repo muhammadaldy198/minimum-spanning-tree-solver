@@ -45,8 +45,8 @@ def solve_bytes(data):
 
 
 def main():
-    indir = os.environ.get("MST_INPUT_DIR") or "/input"
-    outdir = os.environ.get("MST_OUTPUT_DIR") or "/output"
+    indir = os.environ.get("MAKEFUN_INPUT_DIR") or os.environ.get("MST_INPUT_DIR") or "/input"
+    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("MST_OUTPUT_DIR") or "/output"
     try:
         name = os.listdir(indir)[0]
     except Exception:

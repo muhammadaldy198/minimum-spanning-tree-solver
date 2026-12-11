@@ -211,7 +211,7 @@ def child_cpu_ms(script, data, tmp):
     os.makedirs(ind, exist_ok=True); os.makedirs(outd, exist_ok=True)
     with open(os.path.join(ind, "c.in"), "wb") as f:
         f.write(data)
-    env = dict(os.environ, MST_INPUT_DIR=ind, MST_OUTPUT_DIR=outd)
+    env = dict(os.environ, MAKEFUN_INPUT_DIR=ind, MAKEFUN_OUTPUT_DIR=outd)
     ru0 = resource.getrusage(resource.RUSAGE_CHILDREN)
     p = subprocess.run([sys.executable, script], stdin=subprocess.DEVNULL,
                        capture_output=True, timeout=30, env=env)

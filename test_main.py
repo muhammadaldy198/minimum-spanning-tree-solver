@@ -134,8 +134,8 @@ def run_program_fileio(n, edges, tmp):
         f.write(to_bytes(n, edges))
     env = dict(os.environ)
     # ponytail: path injection only so the local child can find /input; grader mounts real /input. Ceiling: if env ignored upstream, fallback listdir('/input') path in main is exercised by grade-local/docker parent review.
-    env["MST_INPUT_DIR"] = ind
-    env["MST_OUTPUT_DIR"] = outd
+    env["MAKEFUN_INPUT_DIR"] = ind
+    env["MAKEFUN_OUTPUT_DIR"] = outd
     r = subprocess.run([sys.executable, os.path.join(HERE, "main.py")],
                        stdin=subprocess.DEVNULL, capture_output=True, timeout=20, env=env)
     assert r.returncode == 0, r.stderr.decode()[:500]
