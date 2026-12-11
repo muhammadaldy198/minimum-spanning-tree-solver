@@ -257,7 +257,7 @@ def main():
             base_script = os.path.join(tmp, "base.py")
             open(base_script, "w").write(
                 "import os,sys\nsys.path.insert(0,%r)\nfrom bench import baseline_solve_bytes\n" % HERE +
-                "ind=os.environ['MST_INPUT_DIR']; out=os.environ['MST_OUTPUT_DIR']\n"
+                "ind=os.environ['MAKEFUN_INPUT_DIR']; out=os.environ['MAKEFUN_OUTPUT_DIR']\n"
                 "name=os.listdir(ind)[0]\n"
                 "data=open(os.path.join(ind,name),'rb').read()\n"
                 "open(os.path.join(out,name[:-3]+'.out'),'w').write(str(baseline_solve_bytes(data))+'\\n')\n")
